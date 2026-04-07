@@ -17,6 +17,20 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 
+"""
+Vanilla DQN for Pyrace Environment
+
+This script implements a vanilla Deep Q-Network that adapts to different environment variants:
+  - Pyrace-v1: Original environment with 5D discrete observations, 3 actions, sparse reward (Part 1)
+  - Pyrace-v3: Improved environment with 8D continuous observations, 4 actions, shaped reward (Part 2)
+
+Usage:
+    Part 1 (original setup): python3 Pyrace_RL_DQN.py --env Pyrace-v1 --mode train --episodes 5000 --max-t 2000
+    Part 2 (improved setup): python3 Pyrace_RL_DQN.py --env Pyrace-v3 --mode train --episodes 2000 --max-t 2000
+    Evaluate: python3 Pyrace_RL_DQN.py --env Pyrace-v1 --mode eval --episodes 10 --model-path models_DQN_v01/dqn_3000.pth
+
+The network architecture automatically adapts to the input and output dimensions of the chosen environment.
+"""
 
 VERSION_NAME = "DQN_v01"
 
@@ -307,11 +321,21 @@ if __name__ == "__main__":
         default=42,
         help="Random seed for reproducibility.",
     )
+    parser.add_argument(
+        "--env",
+        choices=["Pyrace-v1", "Pyrace-v3"],
+        default="Pyrace-v3",
+        help="Environment variant: v1 for Part 1 (original, 5D discrete, 3 actions, sparse reward), v3 for Part 2 (improved, 8D continuous, 4 actions, shaped reward).",
+    )
     args = parser.parse_args()
 
     set_global_seeds(args.seed)
 
-    env = gym.make("Pyrace-v3").unwrapped
+    # Select environment based on --env argument
+    # Pyrace-v1: Original setup (Part 1)
+    # Pyrace-v3: Improved setup with richer observations, BRAKE action, shaped reward (Part 2)
+    env = gym.make(args.env).unwrapped
+    print(f"Training on environment: {args.env}")
 
     state_size = env.observation_space.shape[0]
     action_size = env.action_space.n

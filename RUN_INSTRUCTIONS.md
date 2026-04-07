@@ -48,24 +48,30 @@ python3 Pyrace_RL_QTable.py
 
 Note: this script uses the original long training/play configuration and can run for a long time unless you adjust the bottom section of `Pyrace_RL_QTable.py`.
 
-### 4. Vanilla DQN (Part 1, currently configured for Pyrace-v3 in code)
+### 4. Vanilla DQN (Part 1, original setup with Pyrace-v1)
 
 Train:
 
 ```bash
-python3 Pyrace_RL_DQN.py --mode train --episodes 5000 --max-t 2000
+python3 Pyrace_RL_DQN.py --env Pyrace-v1 --mode train --episodes 5000 --max-t 2000
 ```
 
 Evaluate (replace checkpoint path as needed):
 
 ```bash
-python3 Pyrace_RL_DQN.py --mode eval --episodes 10 --max-t 2000 --model-path models_DQN_v01/dqn_3000.pth
+python3 Pyrace_RL_DQN.py --env Pyrace-v1 --mode eval --episodes 10 --max-t 2000 --model-path models_DQN_v01/dqn_3000.pth
 ```
 
-### 5. Improved DQN (Part 2, Pyrace-v3)
+### 5. Improved DQN (Part 2, enhanced with Pyrace-v3: richer observations, BRAKE action, shaped reward)
 
 ```bash
-python3 Pyrace_RL_DQN.py --mode train --episodes 2000 --max-t 2000
+python3 Pyrace_RL_DQN.py --env Pyrace-v3 --mode train --episodes 2000 --max-t 2000
+```
+
+Evaluate trained Part 2 model:
+
+```bash
+python3 Pyrace_RL_DQN.py --env Pyrace-v3 --mode eval --episodes 10 --max-t 2000 --model-path models_DQN_v01/dqn_2000.pth
 ```
 
 ### 6. Advanced algorithm – SB3 PPO (Bonus, Pyrace-v3)
