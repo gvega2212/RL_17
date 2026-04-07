@@ -1,0 +1,8 @@
+gymnasium==1.1.1
+pygame==2.6.1
+numpy==2.0.2
+matplotlib==3.9.4
+torch==2.8.0
+stable-baselines3==2.7.1
+pandas==2.3.3
+
